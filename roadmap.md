@@ -1,3 +1,3 @@
 ## Open
 
-- [ ] Add the preferred public email to the contact section and footer after confirmation.
+- [ ] Show the office and registered addresses in the contact section and footer.
