@@ -116,13 +116,13 @@ const reasons = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "M/s Compucare | Complete IT Solutions" },
+      { title: "Compucare | Complete IT Solutions" },
       {
         name: "description",
         content:
-          "Computer sales, technical support, networking, IT infrastructure, CCTV, and digital technology solutions from M/s Compucare in Vashi, Navi Mumbai.",
+          "Computer sales, technical support, networking, IT infrastructure, CCTV, and digital technology solutions from Compucare in Vashi, Navi Mumbai.",
       },
-      { property: "og:title", content: "M/s Compucare | Complete IT Solutions" },
+      { property: "og:title", content: "Compucare | Complete IT Solutions" },
       {
         property: "og:description",
         content:
@@ -146,7 +146,7 @@ function Index() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
           <a
             href="#home"
-            aria-label="M/s Compucare home"
+            aria-label="Compucare home"
             className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <img
@@ -237,7 +237,7 @@ function Index() {
               Technology that works as hard as you do.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-primary-foreground/80 sm:text-lg sm:leading-8">
-              M/s Compucare brings computer sales, technical support, networking, and digital technology together—so you can focus on the work ahead.
+              Compucare brings computer sales, technical support, networking, and digital technology together—so you can focus on the work ahead.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
@@ -317,7 +317,7 @@ function Index() {
           </div>
           <div className="max-w-3xl">
             <p className="text-lg leading-8 text-foreground/80">
-              M/s Compucare is an IT solutions and computer services company focused on bringing practical technology solutions together under one roof. From computer and laptop sales to networking, infrastructure, and technical support, we work to understand your needs and recommend dependable, affordable solutions.
+              Compucare is an IT solutions and computer services company focused on bringing practical technology solutions together under one roof. From computer and laptop sales to networking, infrastructure, and technical support, we work to understand your needs and recommend dependable, affordable solutions.
             </p>
             <p className="mt-5 leading-7 text-muted-foreground">
               Our customer-first approach is built around quality products, professional service, and long-term relationships—helping businesses and individuals stay connected, productive, and ready for what comes next.
@@ -435,7 +435,7 @@ function Index() {
             </div>
           </div>
           <div className="relative mt-10 border-t border-primary-foreground/15 pt-5 text-sm text-primary-foreground/70">
-            M/s Compucare — Technology Made Simple. Solutions Made Reliable.
+            Compucare — Technology Made Simple. Solutions Made Reliable.
           </div>
         </div>
       </section>

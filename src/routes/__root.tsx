@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "M/s Compucare | Complete IT Solutions" },
+      { title: "Compucare | Complete IT Solutions" },
       {
         name: "description",
         content: "Computer sales, technical support, networking, and complete IT solutions in Vashi, Navi Mumbai.",
       },
-      { name: "author", content: "M/s Compucare" },
-      { property: "og:title", content: "M/s Compucare | Complete IT Solutions" },
+      { name: "author", content: "Compucare" },
+      { property: "og:title", content: "Compucare | Complete IT Solutions" },
       {
         property: "og:description",
         content: "Your technology partner for computer sales, support, networking, and digital technology.",
