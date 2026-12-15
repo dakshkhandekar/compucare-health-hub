@@ -419,8 +419,8 @@ function Index() {
               <p className="text-sm font-semibold tracking-[0.16em] text-primary-foreground/70 uppercase">Let’s connect and grow together</p>
               <h2 id="contact-title" className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Let’s find the right solution for you.</h2>
               <p className="mt-5 max-w-xl leading-7 text-primary-foreground/80">Looking for computers, laptops, IT support, networking, or complete technology solutions? Tell us what you need and we’ll be glad to help.</p>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-primary-foreground/80">
-                <span className="inline-flex items-center gap-2"><MapPin aria-hidden="true" className="size-4 text-brand-cyan" /> Vashi, Navi Mumbai</span>
+              <div className="mt-6 grid gap-3 text-sm text-primary-foreground/80">
+                <span className="inline-flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-cyan" /> Office No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</span>
                 <span className="inline-flex items-center gap-2"><Phone aria-hidden="true" className="size-4 text-brand-cyan" /> +91 93242 70316</span>
               </div>
             </div>
@@ -445,7 +445,7 @@ function Index() {
             <img src={logoAsset.url} alt="Compucare" width={560} height={155} loading="lazy" className="h-auto w-36" />
           </a>
           <div className="text-sm leading-6 text-muted-foreground sm:text-right">
-            <p>Complete IT Solutions & Services · Vashi, Navi Mumbai</p>
+            <p>Office No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</p>
             <p className="mt-1">GSTIN: 27ABIPH8228E1ZO</p>
           </div>
           <a href="tel:+919324270316" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
