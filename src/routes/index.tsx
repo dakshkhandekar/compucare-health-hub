@@ -32,7 +32,7 @@ const services = [
       "Find the right systems, accessories, and components for your business or home.",
     icon: Laptop,
     points: [
-      "Desktops, laptops, and custom systems",
+      "Desktops, laptops, Refurbised Laptops and custom systems",
       "Printers, monitors, and peripherals",
       "Components, upgrades, and replacement parts",
     ],
@@ -54,7 +54,7 @@ const services = [
       "Reliable wired and wireless connections for offices and businesses.",
     icon: Network,
     points: [
-      "LAN, Wi-Fi, and structured cabling",
+      "WAN, LAN, Wi-Fi, and structured cabling",
       "Router, switch, and firewall setup",
       "Network troubleshooting and maintenance",
     ],
