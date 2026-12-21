@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
-import logoAsset from "../assets/compucare-logo.png.asset.json";
+import logoAsset from "../assets/compucare-logo-transparent.png.asset.json";
 
 const navigation = [
   { label: "About", href: "#about" },
