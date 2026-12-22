@@ -89,6 +89,7 @@ const services = [
     points: [
       "Cloud-based technology solutions",
       "Email and business communication",
+      "Domain and website designing",
       "Software and application support",
     ],
   },
