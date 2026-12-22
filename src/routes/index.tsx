@@ -229,7 +229,7 @@ function Index() {
         <div className="absolute -bottom-64 -left-32 -z-10 size-[34rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:py-24">
-          <div className="max-w-2xl">
+          <div className="compucare-entrance max-w-2xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-primary-foreground/90 uppercase">
               <span className="size-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
               Complete IT solutions · Vashi
@@ -265,7 +265,7 @@ function Index() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
+          <div className="compucare-entrance compucare-entrance-delayed relative mx-auto w-full max-w-xl lg:ml-auto">
             <div className="absolute -inset-5 rounded-[2.5rem] border border-primary-foreground/10" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[2rem] border border-primary-foreground/20 bg-background/10 p-5 shadow-2xl backdrop-blur-sm sm:p-7">
               <div className="flex items-center justify-between gap-4 border-b border-primary-foreground/15 pb-5">
