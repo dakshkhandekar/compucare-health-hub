@@ -12,6 +12,7 @@ import {
   Phone,
   Server,
   ShieldCheck,
+  UserRound,
   Wrench,
   X,
 } from "lucide-react";
@@ -328,6 +329,19 @@ function Index() {
                 <span key={item} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground/80">{item}</span>
               ))}
             </div>
+            <article className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm sm:gap-6 sm:p-6">
+              <div className="grid size-20 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground sm:size-24" aria-hidden="true">
+                <UserRound className="size-11 stroke-[1.4] sm:size-12" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Meet the proprietor</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Shashikant Hande</h3>
+                <p className="mt-1 text-sm font-medium text-muted-foreground">Proprietor, Compucare</p>
+                <p className="mt-3 text-sm leading-6 text-foreground/75">
+                  Sample introduction: “I’m committed to making technology simple to choose and dependable to use, with practical solutions and attentive service for every customer.”
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
