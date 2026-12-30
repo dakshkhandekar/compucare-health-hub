@@ -12,12 +12,12 @@ import {
   Phone,
   Server,
   ShieldCheck,
-  UserRound,
   Wrench,
   X,
 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import logoAsset from "../assets/compucare-logo-transparent.png.asset.json";
+import proprietorPhoto from "../assets/shashikant-hande.png.asset.json";
 
 const navigation = [
   { label: "About", href: "#about" },
@@ -319,7 +319,7 @@ function Index() {
           </div>
           <div className="max-w-3xl">
             <p className="text-lg leading-8 text-foreground/80">
-              Compucare is an IT solutions and computer services company focused on bringing practical technology solutions together under one roof. From computer and laptop sales to networking, infrastructure, and technical support, we work to understand your needs and recommend dependable, affordable solutions.
+              Serving customers for 20 years, Compucare is an IT solutions and computer services company focused on bringing practical technology solutions together under one roof. From computer and laptop sales to networking, infrastructure, and technical support, we work to understand your needs and recommend dependable, affordable solutions.
             </p>
             <p className="mt-5 leading-7 text-muted-foreground">
               Our customer-first approach is built around quality products, professional service, and long-term relationships—helping businesses and individuals stay connected, productive, and ready for what comes next.
@@ -330,16 +330,11 @@ function Index() {
               ))}
             </div>
             <article className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm sm:gap-6 sm:p-6">
-              <div className="grid size-20 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground sm:size-24" aria-hidden="true">
-                <UserRound className="size-11 stroke-[1.4] sm:size-12" />
-              </div>
+              <img src={proprietorPhoto.url} alt="Shashikant Hande, proprietor of Compucare" width={1073} height={1464} loading="lazy" className="h-24 w-20 shrink-0 rounded-2xl object-cover object-top sm:h-28 sm:w-24" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Meet the proprietor</p>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Shashikant Hande</h3>
                 <p className="mt-1 text-sm font-medium text-muted-foreground">Proprietor, Compucare</p>
-                <p className="mt-3 text-sm leading-6 text-foreground/75">
-                  Sample introduction: “I’m committed to making technology simple to choose and dependable to use, with practical solutions and attentive service for every customer.”
-                </p>
               </div>
             </article>
           </div>
@@ -436,7 +431,6 @@ function Index() {
               <p className="mt-5 max-w-xl leading-7 text-primary-foreground/80">Looking for computers, laptops, IT support, networking, or complete technology solutions? Tell us what you need and we’ll be glad to help.</p>
               <div className="mt-6 grid gap-3 text-sm text-primary-foreground/80">
                 <span className="inline-flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-cyan" /> <span><strong className="font-semibold text-primary-foreground">Office address:</strong>{"\u00a0"}Shop No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</span></span>
-                <span className="inline-flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-cyan" /> <span><strong className="font-semibold text-primary-foreground">Registered address:</strong>{"\u00a0"}No. 08, B-2/17, Sector 15, Vashi, Navi Mumbai 400703</span></span>
                 <span className="inline-flex items-center gap-2"><Phone aria-hidden="true" className="size-4 text-brand-cyan" /> +91 93242 70316</span>
               </div>
             </div>
@@ -462,7 +456,6 @@ function Index() {
           </a>
           <div className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-right">
             <p><span className="font-medium text-foreground">Office:</span>{"\u00a0"}Shop No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</p>
-            <p><span className="font-medium text-foreground">Registered:</span>{"\u00a0"}No. 08, B-2/17, Sector 15, Vashi, Navi Mumbai 400703</p>
             <p className="mt-1">GSTIN: 27ABIPH8228E1ZO</p>
           </div>
           <a href="tel:+919324270316" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
