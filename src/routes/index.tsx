@@ -330,7 +330,7 @@ function Index() {
               ))}
             </div>
             <article className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm sm:gap-6 sm:p-6">
-              <img src={proprietorPhoto.url} alt="Shashikant Hande, proprietor of Compucare" width={1073} height={1464} loading="lazy" className="h-24 w-20 shrink-0 rounded-2xl object-cover object-top sm:h-28 sm:w-24" />
+              <img src={proprietorPhoto.url} alt="Shashikant Hande, proprietor of Compucare" width={1073} height={1465} loading="lazy" className="h-24 w-20 shrink-0 rounded-2xl object-cover object-top sm:h-28 sm:w-24" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Meet the proprietor</p>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Shashikant Hande</h3>
