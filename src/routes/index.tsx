@@ -333,8 +333,8 @@ function Index() {
               <img src={proprietorPhoto.url} alt="Shashikant Hande, proprietor of Compucare" width={1073} height={1465} loading="lazy" className="h-24 w-20 shrink-0 rounded-2xl object-cover object-top sm:h-28 sm:w-24" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-[0.16em] text-brand-blue uppercase">Meet the proprietor</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Shashikant Hande</h3>
-                <p className="mt-1 text-sm font-medium text-muted-foreground">Proprietor, Compucare</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Mr. Shashikant Hande</h3>
+                <p className="mt-1 text-sm font-medium text-muted-foreground">Owner and Proprietor</p>
               </div>
             </article>
           </div>
