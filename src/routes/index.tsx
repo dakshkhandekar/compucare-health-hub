@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -159,10 +159,35 @@ function Index() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMenu = () => setMobileOpen(false);
+  const [scrolled, setScrolled] = useState(false);
+  const customersRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const section = customersRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    section.dataset['draw'] = "waiting";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        section.dataset['draw'] = "play";
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main id="home" className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
+      <header className={`sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "shadow-lg" : ""}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
           <a
             href="#home"
@@ -212,7 +237,8 @@ function Index() {
           </div>
         </div>
 
-        {mobileOpen && (
+        <div className={`compucare-menu md:hidden ${mobileOpen ? "is-open" : ""}`} inert={!mobileOpen}>
+          <div className="min-h-0 overflow-hidden">
           <nav
             id="mobile-menu"
             aria-label="Mobile navigation"
@@ -239,13 +265,14 @@ function Index() {
               </a>
             </div>
           </nav>
-        )}
+          </div>
+        </div>
       </header>
 
       <section className="relative isolate overflow-hidden bg-linear-to-br from-brand-navy via-brand-blue to-primary text-primary-foreground">
         <div className="compucare-grid absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
-        <div className="absolute -right-40 -top-44 -z-10 size-[34rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
-        <div className="absolute -bottom-64 -left-32 -z-10 size-[34rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <div className="compucare-drift absolute -right-40 -top-44 -z-10 size-[34rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <div className="compucare-drift compucare-drift-reverse absolute -bottom-64 -left-32 -z-10 size-[34rem] rounded-full border border-primary-foreground/10" aria-hidden="true" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:py-24">
           <div className="compucare-entrance max-w-2xl">
@@ -265,7 +292,7 @@ function Index() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-brand-navy shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 Explore our services
-                <ArrowRight aria-hidden="true" className="size-4" />
+                <ArrowRight aria-hidden="true" className="compucare-arrow size-4" />
               </a>
               <a
                 href="https://wa.me/919324270316?text=Hello%20Compucare%2C%20I%27d%20like%20to%20ask%20about%20your%20IT%20services."
@@ -274,7 +301,7 @@ function Index() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 WhatsApp our team
-                <ChevronRight aria-hidden="true" className="size-4" />
+                <ChevronRight aria-hidden="true" className="compucare-arrow size-4" />
               </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-primary-foreground/15 pt-6 text-sm text-primary-foreground/75">
@@ -376,7 +403,7 @@ function Index() {
               <p className="mt-4 max-w-xl leading-7 text-muted-foreground">From choosing equipment to keeping your systems connected, get help across the technology your work depends on.</p>
             </div>
             <a href="#contact" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue transition hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-              Talk through your needs <ArrowRight aria-hidden="true" className="size-4" />
+              Talk through your needs <ArrowRight aria-hidden="true" className="compucare-arrow size-4" />
             </a>
           </div>
 
@@ -446,7 +473,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="customers" aria-labelledby="customers-title" className="scroll-mt-24 bg-linear-to-br from-brand-navy via-brand-blue to-primary py-20 text-primary-foreground sm:py-24">
+      <section ref={customersRef} id="customers" aria-labelledby="customers-title" className="scroll-mt-24 bg-linear-to-br from-brand-navy via-brand-blue to-primary py-20 text-primary-foreground sm:py-24">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h2 id="customers-title" className="flex items-center justify-center gap-3 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
             <Handshake aria-hidden="true" className="size-9 shrink-0" />
@@ -455,10 +482,10 @@ function Index() {
           <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {customerColumns.map((column) => (
               <ul key={column[0]}>
-                {column.map((customer) => (
-                  <li key={customer} className="group relative pb-10 pl-9 leading-6 last:pb-0">
-                    <span aria-hidden="true" className="absolute top-1.5 left-0 size-3 rotate-45 bg-primary-foreground" />
-                    <span aria-hidden="true" className="absolute top-6 -bottom-1 left-[5.5px] w-px bg-primary-foreground/50 group-last:hidden" />
+                {column.map((customer, index) => (
+                  <li key={customer} style={{ "--i": index } as CSSProperties} className="group relative pb-10 pl-9 leading-6 last:pb-0">
+                    <span aria-hidden="true" className="compucare-diamond absolute top-1.5 left-0 size-3 rotate-45 bg-primary-foreground" />
+                    <span aria-hidden="true" className="compucare-line absolute top-6 -bottom-1 left-[5.5px] w-px bg-primary-foreground/50 group-last:hidden" />
                     {customer}
                   </li>
                 ))}
@@ -487,7 +514,7 @@ function Index() {
                 <Phone aria-hidden="true" className="size-4" /> Call Compucare
               </a>
               <a href="https://wa.me/919324270316?text=Hello%20Compucare%2C%20I%27d%20like%20to%20ask%20about%20your%20IT%20services." target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-                Message on WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
+                Message on WhatsApp <ArrowRight aria-hidden="true" className="compucare-arrow size-4" />
               </a>
             </div>
           </div>
