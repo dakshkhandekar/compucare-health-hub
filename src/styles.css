@@ -211,3 +211,124 @@
     scroll-behavior: auto;
   }
 }
+
+/* Entrance animations: motion only, no content or layout changes. */
+@keyframes compucare-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main > header {
+    animation: compucare-fade-in 500ms ease-out both;
+  }
+
+  /* Hero text appears line by line. */
+  .compucare-entrance:not(.compucare-entrance-delayed) {
+    animation: none;
+  }
+
+  .compucare-entrance:not(.compucare-entrance-delayed) > * {
+    animation: compucare-fade-up 700ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .compucare-entrance > :nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .compucare-entrance > :nth-child(3) {
+    animation-delay: 200ms;
+  }
+
+  .compucare-entrance > :nth-child(4) {
+    animation-delay: 300ms;
+  }
+
+  .compucare-entrance > :nth-child(5) {
+    animation-delay: 400ms;
+  }
+
+  .compucare-entrance.compucare-entrance-delayed {
+    animation-delay: 250ms;
+  }
+
+  /* Lower sections fade up as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    #about > div > div,
+    #services > div > div:first-child,
+    #services article,
+    #why-compucare > div > div:first-child,
+    #why-compucare article,
+    section[aria-label="Our mission and vision"] article,
+    #customers h2,
+    #contact > div {
+      animation: compucare-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+.compucare-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.compucare-menu.is-open {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .compucare-menu {
+    transition: grid-template-rows 350ms ease;
+  }
+
+  .compucare-arrow {
+    transition: translate 250ms ease;
+  }
+
+  a:hover > .compucare-arrow,
+  a:focus-visible > .compucare-arrow {
+    translate: 5px 0;
+  }
+
+  [data-draw="waiting"] :is(li, .compucare-diamond) {
+    opacity: 0;
+  }
+
+  [data-draw="waiting"] .compucare-line {
+    scale: 1 0;
+  }
+
+  [data-draw="play"] li {
+    animation: compucare-fade-in 400ms ease-out both;
+    animation-delay: calc(var(--i) * 250ms);
+  }
+
+  [data-draw="play"] .compucare-line {
+    transform-origin: top;
+    animation: compucare-draw 250ms linear both;
+    animation-delay: calc(var(--i) * 250ms + 100ms);
+  }
+
+  .compucare-drift {
+    animation: compucare-drift 14s ease-in-out infinite alternate;
+  }
+
+  .compucare-drift-reverse {
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes compucare-draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes compucare-drift {
+  to {
+    translate: -60px 40px;
+  }
+}
