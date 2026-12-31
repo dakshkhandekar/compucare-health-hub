@@ -5,6 +5,7 @@ import {
   Camera,
   ChevronRight,
   Cloud,
+  Handshake,
   Laptop,
   MapPin,
   Menu,
@@ -94,6 +95,23 @@ const services = [
       "Software and application support",
     ],
   },
+] as const;
+
+const customerColumns = [
+  [
+    "Adage Automation Pvt. Ltd.",
+    "Amigos Hotel, Goa",
+    "Ganesh Benzoplast Ltd.",
+    "Microtech Solutions",
+    "Universal Fire & Services Ltd.",
+  ],
+  [
+    "CSS Global Forwarding India Pvt. Ltd.",
+    "DPM Instruments Pvt. Ltd.",
+    "C Prompt Solutions Pvt. Ltd.",
+    "Atharva Indane Gas",
+    "JVK Power Express Pvt. Ltd.",
+  ],
 ] as const;
 
 const reasons = [
@@ -336,6 +354,14 @@ function Index() {
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-navy">Mr. Shashikant Hande</h3>
                 <p className="mt-1 text-sm font-medium text-muted-foreground">Owner and Proprietor</p>
               </div>
+              <div className="col-span-2 space-y-3 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+                <p>
+                  He has over 20 years of experience in the IT industry, providing reliable technology solutions and professional services to businesses across various industries. Having worked with and served multiple companies, he brings extensive practical knowledge, technical expertise, and a customer-focused approach to every project.
+                </p>
+                <p>
+                  He is committed to delivering quality services, building long-term professional relationships, and providing dependable, affordable, and effective IT solutions tailored to clients’ needs.
+                </p>
+              </div>
             </article>
           </div>
         </div>
@@ -420,6 +446,28 @@ function Index() {
         </div>
       </section>
 
+      <section id="customers" aria-labelledby="customers-title" className="scroll-mt-24 bg-linear-to-br from-brand-navy via-brand-blue to-primary py-20 text-primary-foreground sm:py-24">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <h2 id="customers-title" className="flex items-center justify-center gap-3 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
+            <Handshake aria-hidden="true" className="size-9 shrink-0" />
+            Our Happy Customers
+          </h2>
+          <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+            {customerColumns.map((column) => (
+              <ul key={column[0]}>
+                {column.map((customer) => (
+                  <li key={customer} className="group relative pb-10 pl-9 leading-6 last:pb-0">
+                    <span aria-hidden="true" className="absolute top-1.5 left-0 size-3 rotate-45 bg-primary-foreground" />
+                    <span aria-hidden="true" className="absolute top-6 -bottom-1 left-[5.5px] w-px bg-primary-foreground/50 group-last:hidden" />
+                    {customer}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 bg-background px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-linear-to-br from-brand-navy via-brand-blue to-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <div className="compucare-grid absolute inset-0 opacity-40" aria-hidden="true" />
@@ -430,7 +478,7 @@ function Index() {
               <h2 id="contact-title" className="mt-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Let’s find the right solution for you.</h2>
               <p className="mt-5 max-w-xl leading-7 text-primary-foreground/80">Looking for computers, laptops, IT support, networking, or complete technology solutions? Tell us what you need and we’ll be glad to help.</p>
               <div className="mt-6 grid gap-3 text-sm text-primary-foreground/80">
-                <span className="inline-flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-cyan" /> <span><strong className="font-semibold text-primary-foreground">Office address:</strong>{"\u00a0"}Shop No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</span></span>
+                <span className="inline-flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-cyan" /> <span><strong className="font-semibold text-primary-foreground">Registered address:</strong>{"\u00a0"}No. 08, B-2/17, Sector 15, Vashi, Navi Mumbai 400703</span></span>
                 <span className="inline-flex items-center gap-2"><Phone aria-hidden="true" className="size-4 text-brand-cyan" /> +91 93242 70316</span>
               </div>
             </div>
@@ -455,7 +503,7 @@ function Index() {
             <img src={logoAsset.url} alt="Compucare" width={560} height={155} loading="lazy" className="h-auto w-36" />
           </a>
           <div className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-right">
-            <p><span className="font-medium text-foreground">Office:</span>{"\u00a0"}Shop No. 30, 1st Floor, Welfare Chamber, Sector 17, Vashi, Navi Mumbai 400703</p>
+            <p><span className="font-medium text-foreground">Registered:</span>{"\u00a0"}No. 08, B-2/17, Sector 15, Vashi, Navi Mumbai 400703</p>
             <p className="mt-1">GSTIN: 27ABIPH8228E1ZO</p>
           </div>
           <a href="tel:+919324270316" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
