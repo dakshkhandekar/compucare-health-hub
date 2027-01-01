@@ -332,3 +332,8 @@
     translate: -60px 40px;
   }
 }
+
+/* Hide the Lovable badge (may stop working if Lovable changes it). */
+#lovable-badge {
+  display: none !important;
+}
